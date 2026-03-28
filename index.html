@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dell Latitude E747 — Hello, Productivity.</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1d1d1f;
+      --ink2: #6e6e73;
+      --ink3: #a1a1a6;
+      --bg: #ffffff;
+      --bg2: #f5f5f7;
+      --bg3: #fbfbfd;
+      --blue: #0071e3;
+      --blue-d: #0058c7;
+      --border: rgba(0, 0, 0, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #f5f5f7;
+        --ink2: #a1a1a6;
+        --ink3: #6e6e73;
+        --bg: #000;
+        --bg2: #1c1c1e;
+        --bg3: #111;
+        --border: rgba(255, 255, 255, 0.1);
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 0.5px solid var(--border);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 50px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      nav { background: rgba(0, 0, 0, 0.82); }
+    }
+
+    .nav-logo {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .03em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a {
+      font-size: 12px;
+      color: var(--ink2);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-cta {
+      background: var(--blue);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 16px;
+      border-radius: 980px;
+      text-decoration: none;
+      transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--blue-d); }
+    @media (max-width: 600px) { .nav-links { display: none; } }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 90px 24px 60px;
+      background: linear-gradient(180deg, var(--bg3) 0%, var(--bg) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=1400&q=80') center/cover no-repeat;
+      opacity: 0.04;
+      pointer-events: none;
+    }
+
+    .hero-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); margin-bottom: 14px; }
+    .hero-title { font-size: clamp(52px, 9vw, 100px); font-weight: 700; letter-spacing: -.035em; line-height: 1.01; color: var(--ink); margin-bottom: 6px; }
+    .hero-sub { font-size: clamp(20px, 3vw, 30px); font-weight: 300; color: var(--ink2); margin-bottom: 10px; letter-spacing: -.01em; }
+    .hero-tagline { font-size: 17px; color: var(--ink2); max-width: 540px; margin: 0 auto 36px; line-height: 1.65; }
+
+    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 60px; }
+    .btn-p,
+    .btn-s {
+      font-size: 15px;
+      font-weight: 500;
+      padding: 12px 28px;
+      border-radius: 980px;
+      text-decoration: none;
+      display: inline-block;
+      transition: all .2s;
+    }
+
+    .btn-p { background: var(--blue); color: #fff; }
+    .btn-p:hover { background: var(--blue-d); transform: scale(1.02); }
+
+    .btn-s { color: var(--blue); border: 1.5px solid var(--blue); }
+    .btn-s:hover { background: var(--blue); color: #fff; }
+
+    .hero-specs { display: flex; gap: 40px; justify-content: center; margin-top: 52px; flex-wrap: wrap; }
+    .spec-val { font-size: 30px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+    .spec-label { font-size: 12px; color: var(--ink2); margin-top: 2px; }
+
+    .laptop-wrap { width: min(720px, 90vw); margin: 0 auto; }
+    .laptop-svg { width: 100%; filter: drop-shadow(0 40px 60px rgba(0, 0, 0, .22)); }
+
+    section { padding: 100px 24px; }
+    .section-inner { max-width: 1000px; margin: 0 auto; }
+    .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
+    .s-title { font-size: clamp(36px, 5vw, 56px); font-weight: 700; letter-spacing: -.025em; line-height: 1.05; color: var(--ink); margin-bottom: 18px; }
+    .s-body { font-size: 18px; color: var(--ink2); line-height: 1.65; max-width: 620px; }
+
+    .reveal-section { padding: 0; }
+    .reveal-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .reveal-img-wrap { position: relative; width: 100%; height: 100vh; overflow: hidden; }
+    .reveal-img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transition: transform .05s linear; will-change: transform; }
+    .reveal-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0, 0, 0, .45) 0%, rgba(0, 0, 0, .2) 50%, rgba(0, 0, 0, .6) 100%); }
+    .reveal-caption {
+      position: absolute;
+      bottom: 80px;
+      left: 50%;
+      width: min(700px, 90vw);
+      text-align: center;
+      color: #fff;
+      opacity: 0;
+      transform: translateX(-50%) translateY(20px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal-caption.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .reveal-caption .eyebrow { color: rgba(255,255,255,.6); }
+    .reveal-caption h2 { font-size: clamp(32px, 5vw, 56px); font-weight: 700; letter-spacing: -.03em; line-height: 1.05; margin-bottom: 10px; }
+    .reveal-caption p { font-size: 17px; color: rgba(255,255,255,.7); line-height: 1.6; }
+    .reveal-spacer { height: 100vh; }
+
+    .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 24px; margin-top: 52px; }
+    .feat-card { border-radius: 20px; overflow: hidden; background: var(--bg2); transition: transform .3s; }
+    .feat-card:hover { transform: translateY(-6px); }
+    .feat-card-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; transition: transform .5s; }
+    .feat-card:hover .feat-card-img { transform: scale(1.04); }
+    .feat-card-body { padding: 24px 22px; }
+    .feat-card-icon { font-size: 22px; margin-bottom: 10px; }
+    .feat-card h3 { font-size: 16px; margin-bottom: 6px; }
+    .feat-card p { font-size: 13px; color: var(--ink2); line-height: 1.55; }
+    .fc-blue{background:#e8f4ff}.fc-green{background:#edf7ee}.fc-amber{background:#fef6e4}
+    .fc-purple{background:#f3eeff}.fc-red{background:#ffeeee}.fc-teal{background:#e1f8f5}
+
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-top: 60px; }
+    @media (max-width: 680px) {
+      .split { grid-template-columns: 1fr; }
+      .split [style*="order:2"],
+      .split [style*="order:1"] { order: unset !important; }
+    }
+    .split-img { border-radius: 20px; overflow: hidden; position: relative; }
+    .split-img img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .split-img-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,113,227,.08) 0%, transparent 60%); }
+
+    .pill-stat { display: inline-flex; background: var(--bg2); border-radius: 12px; padding: 12px 20px; margin: 8px 8px 0 0; border: 0.5px solid var(--border); }
+    .pill-val { font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
+    .pill-label { font-size: 11px; color: var(--ink3); text-transform: uppercase; letter-spacing: .06em; margin-top: 1px; }
+
+    .feat-list { list-style: none; margin-top: 20px; }
+    .feat-list li { font-size: 15px; color: var(--ink2); padding: 10px 0; border-bottom: 0.5px solid var(--border); display: flex; gap: 10px; }
+    .feat-list li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); margin-top: 7px; }
+
+    .bat-section { background: var(--bg3); }
+    .bat-bar { height: 12px; background: var(--border); border-radius: 980px; overflow: hidden; margin: 6px 0 18px; }
+    .bat-fill { height: 100%; border-radius: 980px; transition: width 1.4s cubic-bezier(.22,1,.36,1); }
+    .bf-dell { background: linear-gradient(90deg,#0071e3,#34a8ff); }
+    .bf-comp { background: linear-gradient(90deg,#a1a1a6,#c8c8cc); }
+    .bat-label-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink2); margin-bottom: 4px; }
+    .bat-hours { font-size: 56px; font-weight: 700; letter-spacing: -.04em; margin-top: 10px; }
+    .bat-hours span { font-size: 22px; font-weight: 400; color: var(--ink2); }
+
+    .ai-sec { background: #000; color: #f5f5f7; }
+    .ai-sec .eyebrow { color: #34a8ff; }
+    .ai-sec .s-title { color: #f5f5f7; }
+    .ai-sec .s-body { color: rgba(245,245,247,.6); }
+
+    .buy-sec { text-align: center; }
+    .buy-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 16px; margin-top: 52px; }
+    .buy-card { background: var(--bg2); border-radius: 20px; padding: 32px 22px; border: 0.5px solid var(--border); transition: transform .25s, box-shadow .25s; }
+    .buy-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.1); }
+    .buy-card-icon { font-size: 30px; margin-bottom: 12px; }
+    .buy-card h3 { font-size: 14px; margin-bottom: 5px; }
+    .buy-card p { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+
+    .price-box { margin-top: 72px; padding-top: 56px; border-top: 0.5px solid var(--border); }
+    .price-lbl { font-size: 14px; color: var(--ink2); margin-bottom: 4px; }
+    .price { font-size: 52px; font-weight: 700; letter-spacing: -.03em; }
+    .price-sub { font-size: 13px; color: var(--ink3); margin-top: 4px; margin-bottom: 28px; }
+
+    footer { background: var(--bg2); border-top: 0.5px solid var(--border); padding: 36px 40px; text-align: center; }
+    footer p { font-size: 12px; color: var(--ink3); }
+
+    .fade-up, .fade-left, .fade-right { opacity: 0; transition: opacity .7s ease, transform .7s ease; }
+    .fade-up { transform: translateY(28px); }
+    .fade-left { transform: translateX(-32px); }
+    .fade-right { transform: translateX(32px); }
+    .fade-up.vis, .fade-left.vis, .fade-right.vis { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="nav-logo" href="#">DELL LATITUDE</a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#performance">Performance</a></li>
+      <li><a href="#battery">Battery</a></li>
+      <li><a href="#ai">AI</a></li>
+      <li><a href="#buy">Buy</a></li>
+    </ul>
+    <a class="nav-cta" href="#buy">Buy Now</a>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-bg-img"></div>
+    <div class="hero-eyebrow">Introducing</div>
+    <h1 class="hero-title">Latitude E747</h1>
+    <div class="hero-sub">Hello, productivity.</div>
+    <p class="hero-tagline">Built for the way you work. Designed to go wherever you go. The smartest, most powerful Latitude ever made.</p>
+    <div class="hero-btns">
+      <a href="#buy" class="btn-p">Buy — from &#8377;89,999</a>
+      <a href="#features" class="btn-s">Explore</a>
+    </div>
+    <div class="laptop-wrap">
+      <svg class="laptop-svg" viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg" aria-label="Laptop illustration">
+        <defs>
+          <linearGradient id="screenGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0a0f1e"/>
+            <stop offset="100%" stop-color="#030712"/>
+          </linearGradient>
+        </defs>
+        <rect x="80" y="14" width="640" height="394" rx="14" fill="#1a1a1a"/>
+        <rect x="105" y="28" width="590" height="368" rx="6" fill="url(#screenGrad)"/>
+        <path d="M60 415 Q80 408 400 408 Q720 408 740 415 L760 432 Q760 442 750 442 L50 442 Q40 442 40 432 Z" fill="#1c1c1c"/>
+      </svg>
+    </div>
+    <div class="hero-specs">
+      <div><div class="spec-val">16 hr</div><div class="spec-label">Battery life</div></div>
+      <div><div class="spec-val">13th Gen</div><div class="spec-label">Intel Core i7</div></div>
+      <div><div class="spec-val">FHD+</div><div class="spec-label">IPS Display</div></div>
+      <div><div class="spec-val">NPU</div><div class="spec-label">AI Accelerator</div></div>
+    </div>
+  </div>
+
+  <div class="reveal-section" id="features">
+    <div class="reveal-sticky" id="rs1">
+      <div class="reveal-img-wrap">
+        <img class="reveal-img" id="ri1" src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=1600&q=85" alt="Laptop on desk" loading="lazy" />
+        <div class="reveal-overlay"></div>
+        <div class="reveal-caption" id="rc1">
+          <div class="eyebrow">Design</div>
+          <h2>Slim. Strong.<br />Stunning.</h2>
+          <p>A magnesium alloy chassis that's feather-light at 1.5 kg, yet tough enough to pass MIL-STD-810H military-grade testing.</p>
+        </div>
+      </div>
+    </div>
+    <div class="reveal-spacer"></div>
+  </div>
+
+  <section>
+    <div class="section-inner">
+      <div class="eyebrow fade-up">Everything you need</div>
+      <h2 class="s-title fade-up">Six reasons to love it.</h2>
+      <div class="feat-grid fade-up">
+        <article class="feat-card"><img class="feat-card-img" src="https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?w=600&q=80" alt="Performance" loading="lazy" /><div class="feat-card-body fc-blue"><div class="feat-card-icon">⚡</div><h3>13th Gen Intel Core i7</h3><p>Blazing-fast 4.9 GHz turbo with 10 cores for effortless multitasking.</p></div></article>
+        <article class="feat-card"><img class="feat-card-img" src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600&q=80" alt="Battery" loading="lazy" /><div class="feat-card-body fc-green"><div class="feat-card-icon">🔋</div><h3>Up to 16 Hours Battery</h3><p>Power through your full day without hunting for a charger.</p></div></article>
+        <article class="feat-card"><img class="feat-card-img" src="https://images.unsplash.com/photo-1484788984921-03950022c9ef?w=600&q=80" alt="Display" loading="lazy" /><div class="feat-card-body fc-purple"><div class="feat-card-icon">🖥️</div><h3>FHD+ IPS Display</h3><p>400-nit brightness and 100% sRGB for stunning, accurate visuals.</p></div></article>
+        <article class="feat-card"><img class="feat-card-img" src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600&q=80" alt="AI" loading="lazy" /><div class="feat-card-body fc-amber"><div class="feat-card-icon">🤖</div><h3>AI-Powered Productivity</h3><p>On-device NPU for smart noise cancellation and intelligent workflows.</p></div></article>
+        <article class="feat-card"><img class="feat-card-img" src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=600&q=80" alt="Security" loading="lazy" /><div class="feat-card-body fc-red"><div class="feat-card-icon">🛡️</div><h3>MIL-STD-810H Certified</h3><p>Drop-tested, dust-sealed, and built for real-world punishment.</p></div></article>
+        <article class="feat-card"><img class="feat-card-img" src="https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?w=600&q=80" alt="Support" loading="lazy" /><div class="feat-card-body fc-teal"><div class="feat-card-icon">💬</div><h3>24/7 ProSupport</h3><p>Expert help whenever you need it — day, night, anywhere in the world.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="performance">
+    <div class="section-inner">
+      <div class="eyebrow fade-up">Under the hood</div>
+      <h2 class="s-title fade-up">The muscle for<br />your hustle.</h2>
+      <div class="split">
+        <div class="fade-left">
+          <div class="split-img">
+            <img src="https://images.unsplash.com/photo-1587613864521-9ef8dfe617cc?w=800&q=80" alt="Working productively" loading="lazy" />
+            <div class="split-img-overlay"></div>
+          </div>
+        </div>
+        <div class="fade-right">
+          <p class="s-body" style="margin-bottom:24px">The 13th Gen Intel Core i7 breezes through everyday tasks — from video calls to complex spreadsheets — without breaking a sweat.</p>
+          <div>
+            <div class="pill-stat"><div><div class="pill-val">4.9 <span style="font-size:14px;font-weight:400">GHz</span></div><div class="pill-label">Max turbo</div></div></div>
+            <div class="pill-stat"><div><div class="pill-val">32 <span style="font-size:14px;font-weight:400">GB</span></div><div class="pill-label">RAM</div></div></div>
+            <div class="pill-stat"><div><div class="pill-val">1 <span style="font-size:14px;font-weight:400">TB</span></div><div class="pill-label">NVMe SSD</div></div></div>
+            <div class="pill-stat"><div><div class="pill-val">10</div><div class="pill-label">CPU cores</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bat-section" id="battery">
+    <div class="section-inner">
+      <div class="eyebrow fade-up">Battery</div>
+      <h2 class="s-title fade-up">Charge less.<br />Create more.</h2>
+      <div class="split">
+        <div class="fade-left">
+          <p class="s-body" style="margin-bottom:32px">With up to 16 hours of battery life and Rapid Charge technology, the Latitude E747 is built to outlast your longest days.</p>
+        </div>
+        <div class="fade-right">
+          <div style="background:var(--bg);border-radius:20px;padding:36px;border:.5px solid var(--border)">
+            <div class="bat-label-row"><span>Latitude E747</span><span style="font-weight:600;color:var(--blue)">16 hr</span></div>
+            <div class="bat-bar"><div class="bat-fill bf-dell" id="bd" style="width:0%"></div></div>
+            <div class="bat-label-row"><span>Typical competitor</span><span>10 hr</span></div>
+            <div class="bat-bar"><div class="bat-fill bf-comp" id="bc" style="width:0%"></div></div>
+            <div class="bat-hours">16 <span>hours</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ai-sec" id="ai">
+    <div class="section-inner">
+      <div class="eyebrow fade-up">Artificial Intelligence</div>
+      <h2 class="s-title fade-up">Your AI co-pilot.<br />Built right in.</h2>
+      <p class="s-body fade-up">A dedicated NPU runs AI workloads locally — faster, more private, always available, without draining your battery.</p>
+    </div>
+  </section>
+
+  <section class="buy-sec" id="buy">
+    <div class="section-inner">
+      <div class="eyebrow fade-up">Why Dell</div>
+      <h2 class="s-title fade-up" style="text-align:center">The best place to buy<br />your next laptop.</h2>
+      <div class="buy-cards fade-up">
+        <article class="buy-card"><div class="buy-card-icon">🚀</div><h3>Free Express Shipping</h3><p>Delivered in 2–3 business days, free of charge.</p></article>
+        <article class="buy-card"><div class="buy-card-icon">🔄</div><h3>30-Day Returns</h3><p>Change your mind? Return hassle-free, no questions asked.</p></article>
+        <article class="buy-card"><div class="buy-card-icon">🛡️</div><h3>3-Year Warranty</h3><p>ProSupport coverage with on-site next-business-day service.</p></article>
+        <article class="buy-card"><div class="buy-card-icon">💳</div><h3>0% EMI Available</h3><p>No-cost EMI up to 24 months with leading banks.</p></article>
+      </div>
+      <div class="price-box fade-up">
+        <div class="price-lbl">Dell Latitude E747 · Midnight Black</div>
+        <div class="price">&#8377;89,999</div>
+        <div class="price-sub">Starting price, inclusive of all taxes</div>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <a href="#" class="btn-p" style="font-size:17px;padding:14px 36px">Buy Now</a>
+          <a href="#" class="btn-s" style="font-size:17px;padding:14px 36px">Compare Models</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Dell Latitude E747 · Midnight Black · 13th Gen Intel Core i7 · FHD+ IPS Display</p>
+    <p style="margin-top:6px">&copy; 2026 Dell Technologies. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('vis');
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up,.fade-left,.fade-right').forEach((el) => io.observe(el));
+
+    const batObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => { document.getElementById('bd').style.width = '100%'; }, 150);
+          setTimeout(() => { document.getElementById('bc').style.width = '62.5%'; }, 350);
+          batObs.disconnect();
+        }
+      });
+    }, { threshold: 0.4 });
+
+    const batEl = document.getElementById('bd');
+    if (batEl) batObs.observe(batEl.closest('section') || batEl.parentElement);
+
+    const revealSections = [
+      { sticky: document.getElementById('rs1'), img: document.getElementById('ri1'), caption: document.getElementById('rc1') },
+      { sticky: document.getElementById('rs2'), img: document.getElementById('ri2'), caption: document.getElementById('rc2') },
+      { sticky: document.getElementById('rs3'), img: document.getElementById('ri3'), caption: document.getElementById('rc3') },
+      { sticky: document.getElementById('rs4'), img: document.getElementById('ri4'), caption: document.getElementById('rc4') },
+    ];
+
+    function onScroll() {
+      const scrollY = window.scrollY;
+      const vh = window.innerHeight;
+      revealSections.forEach(({ sticky, img, caption }) => {
+        if (!sticky) return;
+        const parent = sticky.parentElement;
+        const rect = parent.getBoundingClientRect();
+        const parentTop = rect.top + scrollY;
+        const parentH = parent.offsetHeight;
+        const progress = Math.max(0, Math.min(1, (scrollY - parentTop) / (parentH - vh)));
+        if (img) img.style.transform = `scale(${1.12 - progress * 0.1})`;
+        if (caption) caption.classList.toggle('show', progress > 0.15);
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+</html>
